@@ -1,0 +1,108 @@
+/* Catena Labs: what this site adds to the Liberty styles (loaded last). */
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button.header__about { cursor: pointer; position: relative; z-index: 1; transition: opacity 200ms; }
+button.header__about:hover, .preloader__contact:hover, .company__close:hover { opacity: 0.6; }
+button.header__about::after, .preloader__contact::after, .company__close::after { content: ""; position: absolute; inset: -16px; }   /* a finger-sized target */
+
+/* The contact details never wait for the film */
+.preloader__contact { position: absolute; z-index: 1; left: var(--pad); top: var(--pad); font-weight: 400; letter-spacing: -0.02em; line-height: 0.9; transition: opacity 200ms; }
+.preloader.is-done .preloader__contact { opacity: 0; pointer-events: none; }
+
+/* The address under "Watch again": it comes and goes with the button */
+.finale-contact {
+  position: absolute; left: 50%; top: calc(50% + var(--u) * 64); transform: translateX(-50%);
+  font-size: max(calc(var(--u) * 14), 14px); line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; padding: 8px;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-shadow: 0 0 16px var(--ink), 0 0 6px var(--ink);
+  opacity: 0; visibility: hidden; transition: opacity var(--fade) var(--ease), visibility 0s linear var(--fade);
+}
+.stage:not(.is-veiled) #againBtn.is-on + .finale-contact { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* Contact dialog */
+.company { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 11, 8, 0.9); color: var(--paper); }
+.company[open] { display: grid; place-items: center; animation: company-in 400ms var(--ease); }
+.company::backdrop { background: transparent; }
+@keyframes company-in { from { opacity: 0; } }
+.company__sheet { display: grid; gap: 24px; justify-items: center; text-align: center; padding: 64px 24px; font-size: 16px; line-height: 1.4; }
+.company__sheet p { margin: 0; }
+.company__close { position: absolute; top: var(--pad); right: var(--pad); font-weight: 400; letter-spacing: -0.02em; line-height: 0.9; }
+.company__name { margin: 0; font-size: clamp(44px, 11vw, 80px); line-height: 0.8; letter-spacing: -0.04em; }
+.company__mail { font-size: 20px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.company__address { font-style: normal; color: var(--paper-70); }
+.no-gl a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The drawn cursor cannot stand above a modal dialog, so the browser's own comes back inside it */
+.has-cursor .company, .has-cursor .company * { cursor: auto !important; }
+.has-cursor .company :is(a, button) { cursor: pointer !important; }
+
+@media (max-width: 767px), (orientation: landscape) and (max-height: 560px) {
+  .preloader__contact { left: 16px; top: 24px; }
+  .preloader__top { top: 56px; }
+  .company__close { top: 24px; right: 16px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .preloader__top { top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .company[open] { animation: none; } }
+
+/* Over the winter painting the button and the address keep their contrast */
+#againBtn:not(:hover) { background: rgba(15, 11, 8, 0.6); }
+.finale-contact { background: rgba(15, 11, 8, 0.6); }
+
+/* In the salon too the paragraph gets the soft scrim it has over the film: there it crosses a painting and its frame */
+.stage:not(.is-film) .body::before { opacity: 1; --scrim: 0.72; }
+
+/* Opened from the preloader the dialog is solid: there is no picture behind it to keep */
+.is-loading .company { background: var(--ink); }
+
+/* The chain: seven links joined by one line. The link on screen opens to show its year and name. */
+:root { --tricolore: linear-gradient(90deg, #a87b3c, #f0cf8e); }
+.rail { gap: 0; }
+.rail__item, .rail .rail__item:not(.is-current) { width: calc(var(--u) * 80); gap: calc(var(--u) * 14); transition: width 600ms var(--ease); }
+.rail .rail__item.is-current { width: calc(var(--u) * 216); }
+.rail__line::before { content: ""; position: absolute; left: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--paper-60); }
+.rail__item.is-current .rail__line::before { background: #f0cf8e; }
+.rail__row { gap: calc(var(--u) * 12); overflow: hidden; }
+.rail__thumb { flex: none; width: calc(var(--u) * 72); height: calc(var(--u) * 48); }
+.rail__text { flex: none; padding: calc(var(--u) * 2) 0; opacity: 0; transition: opacity 300ms; text-align: left; white-space: nowrap; }
+.rail__item.is-current .rail__text { opacity: 1; transition-delay: 200ms; }
+.stage.has-rail .title { --title-bottom: calc(var(--u) * 127); }
+
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 561px) {
+  .rail .rail__item, .rail .rail__item:not(.is-current) { width: 80px; gap: 14px; }
+  .rail .rail__item.is-current { width: 190px; }
+  .rail__row { gap: 12px; }
+  .rail__thumb { width: 72px; height: 48px; }
+  .rail__text { display: flex; font-size: 12px; }
+  .stage.has-rail .title { --title-bottom: 115px; }
+  .stage.has-rail .hint { opacity: 0; }   /* the seventh picture needs that corner */
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 560px) {
+  .rail .rail__item, .rail .rail__item:not(.is-current) { width: auto; min-width: 0; flex: 1 1 0; gap: 12px; transition: flex-grow 600ms var(--ease); }
+  .rail .rail__item.is-current { flex-grow: 2.6; }
+  .rail__row { padding-right: 4px; }
+  .rail__thumb { width: 100%; height: 48px; opacity: 0.6; }
+  .has-card .rail__item.is-current .rail__row::after { right: 4px; }
+  .rail__text { display: none; }
+  .stage.has-rail .title { --title-bottom: 109px; }
+}
+@media (prefers-reduced-motion: reduce) { .rail__item { transition: none !important; } }
+
+/* The film is a third longer than the one it replaces, so there is more to scroll */
+.scroll { height: 1720vh; }
+
+/* The preloader opens to Enter faster than Liberty's */
+.preloader__frame { transition-duration: 900ms; }
+.preloader__frame::before { transition-duration: 700ms; }
+.preloader.is-morph .preloader__enter, .preloader.is-morph .preloader__hint { transition: opacity 500ms var(--ease) 400ms; }
+
+/* The word shown while the film is still on its way */
+.film-wait { position: absolute; left: 50%; top: calc(var(--pad) + 48px); transform: translateX(-50%); margin: 0; white-space: nowrap; color: var(--paper-70); text-shadow: 0 0 12px var(--ink); opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
+.film-wait.is-on { opacity: 1; visibility: visible; transition-delay: 0s; animation: film-wait 1.6s ease-in-out infinite alternate; }
+@keyframes film-wait { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .film-wait.is-on { animation: none; } }
+
+/* No Esc key on a touch screen */
+@media (hover: none) { .overlay__close span { display: none; } }

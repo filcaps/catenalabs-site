@@ -1,38 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catena Labs GmbH</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
-    <style>
-        body {
-            font-family: "Times New Roman", Times, Baskerville, Georgia, serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: white;
-            color: #333;
-            text-align: left;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-        a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catena Labs GmbH | Algorithms and software, Zürich</title>
+  <meta name="description" content="Catena Labs GmbH develops algorithms and software in Zürich. Scroll through four centuries of finance, from the first public shares to code.">
+  <link rel="canonical" href="https://catenalabs.ch/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catenalabs.ch/">
+  <meta property="og:title" content="Catena Labs GmbH | Algorithms and software, Zürich">
+  <meta property="og:description" content="Catena Labs GmbH develops algorithms and software in Zürich. Scroll through four centuries of finance, from the first public shares to code.">
+  <meta property="og:image" content="https://catenalabs.ch/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f0b08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0b08'/%3E%3Cg fill='none' stroke='%23c98f45' stroke-width='2.6'%3E%3Crect x='4' y='11' width='14' height='10' rx='5'/%3E%3Crect x='14' y='11' width='14' height='10' rx='5' stroke='%23fbf3e4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/cormorant-unicase-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The film starts to arrive with the page itself, before any script. A phone, a slow line and a metered one get the lighter film. -->
+  <script>
+    (function () {
+      var fine = matchMedia('(hover: hover) and (pointer: fine)').matches, line = navigator.connection || {};
+      var light = (!fine && Math.min(screen.width, screen.height) < 600) || !!line.saveData || /2g|3g/.test(line.effectiveType || '');
+      var first = fetch('assets/film/ch1-' + (light ? '720' : 'hd') + '.bin?v=3');
+      first.catch(function () {});
+      window.__film = { light: light, first: first };
+    })();
+  </script>
+  <link rel="modulepreload" href="js/hero3d.js?v=9">
+  <link rel="modulepreload" href="js/vendor/three.module.min.js">
+  <link rel="modulepreload" href="js/content3d.js?v=6">
+  <link rel="modulepreload" href="js/hall.js?v=4">
+  <!-- ?v= makes the browser drop its cached copy: raise the number whenever a file changes -->
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/hero3d-responsive.css?v=1">
+  <link rel="stylesheet" href="css/catena.css?v=6">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Catena Labs","legalName":"Catena Labs GmbH","url":"https://catenalabs.ch/","email":"admin@catenalabs.ch","description":"Algorithms and software development.","address":{"@type":"PostalAddress","streetAddress":"Strehlgasse 2","postalCode":"8001","addressLocality":"Zürich","addressCountry":"CH"}}
+  </script>
+  <style>.scroll{height:1150vh}.no-gl{z-index:31;text-align:center;background:var(--ink);color:var(--paper-70);place-items:center;padding:24px;display:none;position:fixed;inset:0}.no-gl.is-on{display:grid}</style>
+  <script type="module" crossorigin src="./app/index-CwQKsLiO.js"></script>
 </head>
-<body>
-    <div>
-        <strong>Catena Labs GmbH</strong><br>
-        Strehlgasse 2, 8001 Zürich, Switzerland<br><br>
-        For inquiries: <a href="mailto:admin@catenalabs.ch">admin@catenalabs.ch</a>
-    </div>
+<body class="is-loading">
+  <div id="root"></div>
+  <noscript><p style="padding:24px;font-family:system-ui,sans-serif;line-height:1.6">Catena Labs GmbH<br>Algorithms and software development<br>Strehlgasse 2, 8001 Zürich, Switzerland<br><a href="mailto:admin@catenalabs.ch">admin@catenalabs.ch</a></p></noscript>
 </body>
 </html>
